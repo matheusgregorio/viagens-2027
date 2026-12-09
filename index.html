@@ -23,7 +23,13 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .rv{transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}.js .rv:not(.in){opacity:0;transform:translateY(24px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-</head>
+<meta name="description" content="Nove destinos, até três escolhas. Bora decidir a próxima viagem da galera!"><meta property="og:title" content="Viagens 2027 com a galera"><meta property="og:description" content="Explore nove destinos e escolha até três favoritos. Sem cadastro."><meta property="og:type" content="website"><style>
+:root{--co:#d93b20;--bg:#f5f3ef;--ink:#171b1e;--line:#e6e2dc}
+main{max-width:480px;padding-bottom:190px}.hero{padding:30px 20px 25px;background:#e54528}.hero h1{font-size:clamp(48px,13vw,66px)}.hero p{font-size:16px;max-width:330px;margin:12px 0 18px}.emo{font-size:22px;margin-bottom:12px}.emo span{animation:none}.hero .cta{min-height:44px}.hero .secondary{display:inline-block;margin-left:12px;font-size:14px;color:white;font-weight:700}
+.tools{padding:20px 16px 0}.tools h2{font-size:29px;margin-bottom:7px}.tools p{margin:0 0 12px;color:var(--mut);font-size:14px}.filters{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 12px;min-height:42px;font-size:13px;font-weight:700}.chip[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}.views{display:flex;gap:6px;background:#e8e5df;border-radius:12px;padding:4px}.views button{flex:1;background:transparent;border:0;min-height:42px;border-radius:9px;font-weight:700;font-size:14px}.views button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #0001}
+.list{padding-top:12px;gap:13px}.c{border:2px solid transparent;border-radius:18px;box-shadow:0 3px 13px #171b1e0b}.c.chosen{border-color:#178348}.photo{position:relative;aspect-ratio:2.2;overflow:hidden;background:var(--cc);display:grid;place-items:center}.photo .fallback{position:absolute;font-size:60px}.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.photo .credit{position:absolute;bottom:6px;right:7px;color:white;background:#0009;font-size:10px;padding:3px 7px;border-radius:5px;text-decoration:none}.photo .tag{position:absolute;top:9px;left:9px;color:white;background:#172027cc;font-size:12px;font-weight:700;border-radius:99px;padding:5px 10px}.top{padding:13px 15px 0;background:white;color:var(--ink);gap:9px}.top h3{font-size:29px;line-height:1.1}.top .e{font-size:24px}.top .pais{color:var(--mut);font-size:12px}.bd{padding:10px 15px 14px}.bd p.s{margin:0 0 9px;font-size:14px}.when{padding:0;background:transparent;font-size:14px}.when span{padding-left:0;font-size:12px}.costs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px 0 8px}.costs div{background:var(--bg);padding:8px 5px;border-radius:9px;text-align:center}.costs small{display:block;color:var(--mut);font-size:11px}.costs b{font-size:13px;white-space:normal;display:block}.costs-note{font-size:11px;color:var(--mut);margin:3px 0 8px}.more{border-top:1px solid var(--line);margin-top:8px}.more summary{cursor:pointer;padding:11px 0;color:var(--mut);font-size:13px;font-weight:700}.more .lines{margin-bottom:8px}.vote{margin:6px 0 0;min-height:46px;background:var(--co)}.vote[aria-pressed=true]{background:#177a46}.vote:disabled{opacity:.55}.c[hidden]{display:none!important}.compact .photo,.compact .s,.compact .more,.compact .when span,.compact .costs-note{display:none}.compact .top h3{font-size:24px}.compact .c{box-shadow:none}.compact .bd{padding-top:5px}.compact .costs{margin:7px 0}.compact .vote{min-height:42px}.compact .top{padding-top:10px}.compact .top .e{font-size:20px}
+.dock{position:fixed;z-index:10;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -5px 24px #0002;border-radius:18px 18px 0 0}.dockline{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700}.segments{display:flex;gap:5px;margin:7px 0}.segments i{height:5px;background:#e7e4de;flex:1;border-radius:6px}.segments i.on{background:#177a46}.picks{display:flex;gap:5px;flex-wrap:wrap}.picks button{border:0;border-radius:99px;background:#edf4ed;color:#185c37;padding:6px 9px;font-size:12px;min-height:34px;font-weight:700}.primary{border:0;background:var(--co);color:#fff;border-radius:12px;min-height:47px;width:100%;font-weight:700;margin-top:8px}.primary:disabled{opacity:.45;cursor:default}.status{color:var(--mut);font-size:12px;min-height:17px;margin:5px 0 0}.status.error{color:#ad2916}.textbutton{border:0;background:none;color:var(--co);font-weight:700;min-height:44px;padding:5px 0;text-decoration:underline}.modal{border:0;border-radius:20px;padding:20px;width:min(430px,calc(100% - 28px));color:var(--ink);box-shadow:0 8px 60px #0004;max-height:90dvh;overflow:auto}.modal::backdrop{background:#12141799}.modal h2{font-size:30px}.modal p{color:var(--mut);font-size:14px}.modal label{font-weight:700;font-size:14px}.modal input{width:100%;min-height:48px;font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px;margin:5px 0}.modal ul{padding-left:22px}.modal .close{float:right;border:0;background:var(--bg);border-radius:99px;min-height:38px;min-width:38px}.res{padding-top:24px}.res h2{font-size:33px}.res .rr:first-of-type .bar i{background:#177a46}.res .rr small{font-size:12px}.resultbox{border-radius:14px;background:white;padding:14px;margin:10px 0}.resultbox p{margin:4px 0;font-size:14px}.previewnote{background:#fff4d8;color:#664600;font-size:12px;font-weight:700;padding:8px 16px;text-align:center}.cal h2{font-size:32px}footer{padding-bottom:20px}.empty{padding:12px}.js .rv:not(.in){opacity:1;transform:none}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #177a46;outline-offset:3px}
+</style></head>
 <body><main>
 
 <style>
@@ -38,8 +44,8 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 <header class="hero">
   <div class="emo" id="emo" aria-hidden="true"></div>
   <h1>Viagens 2027</h1>
-  <p>9 opções pra galera. Escolha a sua.</p>
-  <a class="cta" href="#destinos">Ver destinos ↓</a>
+  <p>9 destinos, até 3 escolhas. Qual viagem a galera vai fazer em 2027?</p>
+  <a class="cta" href="#destinos">Explorar destinos ↓</a><a class="secondary" href="#resultado">Ver resultado</a>
 </header>
 
 <style>
@@ -105,13 +111,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .vote:disabled{opacity:.45}
 .vote small{font-weight:500;opacity:.9}
 </style>
-<section class="vb" id="votar">
-  <h2>🗳️ Vote!</h2>
-  <p>Escolha até 3 destinos que você toparia. Seu nome aparece no resultado.</p>
-  <label for="vname">Seu nome</label>
-  <input id="vname" maxlength="30" autocomplete="given-name" placeholder="Como a galera te chama">
-  <div class="vst" id="vst">Carregando votação…</div>
-</section>
+<div id="previewnote" class="previewnote" hidden>Prévia de UX · os votos são simulados neste navegador</div><section class="tools" id="votar"><h2>Qual você toparia?</h2><p>Explore e escolha até três destinos. Informe seu nome só no final.</p><div class="filters" id="filters" aria-label="Filtrar destinos"></div><div class="views" aria-label="Modo de visualização"><button id="explore" aria-pressed="true">Explorar</button><button id="compare" aria-pressed="false">Comparar</button></div></section>
 <section id="destinos">
   <div class="list" id="list"></div>
 </section>
@@ -141,7 +141,7 @@ footer p{margin:0}
 <section class="res" id="resultado">
   <h2>📊 Resultado</h2>
   <p class="sub" id="rsub">Carregando…</p>
-  <div id="rlist"></div>
+  <div id="success" class="resultbox" hidden></div><div id="rlist"></div>
 </section>
 <section class="cal" id="quando">
   <h2 class="rv">2027 no calendário</h2>
@@ -149,7 +149,7 @@ footer p{margin:0}
 </section>
 <footer><p>Preços reais pesquisados em 09/12/2026, por pessoa num grupo de 4. Passagem ida e volta saindo de São Paulo (GRU), achada no Google Voos, Skyscanner ou Melhores Destinos; a Decolar não mostrou preço pra essas datas e o Google Voos não mostrou novembro. Hospedagem é a opção mais barata por pessoa: Airbnb pra 4 na América do Sul e Central, hostels na Europa. Transporte entre cidades na Europa é estimativa, porque novembro/2027 ainda não está à venda. Preços mudam todo dia.</p></footer>
 
-</main>
+<aside class="dock" aria-label="Suas escolhas"><div class="dockline"><span>Suas escolhas</span><span id="count">0 de 3</span></div><div class="segments" id="segments" aria-hidden="true"></div><div class="picks" id="picks"></div><button id="confirm" class="primary" disabled>Escolha até 3 destinos</button><p id="vst" class="status" role="status" aria-live="polite"></p><button id="retry" class="textbutton" hidden>Tentar novamente</button></aside><dialog class="modal" id="review" aria-labelledby="review-title"><button class="close" id="close" aria-label="Fechar">×</button><h2 id="review-title">Bora viajar! ✈️</h2><p>Revise suas escolhas antes de enviar.</p><ul id="reviewpicks"></ul><form id="voteform"><label for="vname">Como a galera te chama?</label><input id="vname" maxlength="30" autocomplete="given-name" placeholder="Seu nome ou apelido" required><p>Seu nome aparece no resultado. Seu voto fica vinculado a este navegador.</p><button class="primary" id="send" type="submit">Enviar meus votos</button><p class="status error" id="formstatus" role="status" aria-live="polite"></p></form></dialog></main>
 <script type="application/json" id="data">{
  "titulo": "Viagens 2027 com a galera",
  "pesquisado_em": "09/12/2026",
@@ -414,26 +414,15 @@ const dest=[...D.destinos].filter(d=>ORD.includes(d.id)).sort((a,b)=>ORD.indexOf
 $('#emo').innerHTML=dest.map((d,i)=>`<span style="animation-delay:${i*.18}s">${S[d.id].e}</span>`).join('');
 
 
+const PHOTO={"lapaz":["Uyuni_Salt_Flats_Bolivia.jpg","MareikeHeuer(WMDE)","CC0","Salar de Uyuni"],"atacama":["A_magical_night_in_the_Atacama_Desert_(potw2348a).jpg","P. Horálek/ESO","CC BY 4.0","Vale da Lua sob a Via Láctea"],"cusco":["Panorama_of_Machu_Picchu.jpg","beggs","CC BY 2.0","Machu Picchu"],"bariloche":["Cerro_Catedral_(Bariloche).JPG","CarlosJBJ","CC BY-SA 4.0","Cerro Catedral em agosto"],"ushuaia":["PN_Tierra_del_Fuego_(Hiver).jpg","galio","CC BY-SA 2.0","Parque Nacional Tierra del Fuego no inverno"],"guatemala":["Volcan_de_Fuego_in_Guatemala_-_Eruption_at_night.jpg","Kieran Wood / Imaggeo EGU","CC BY-SA 3.0","Vulcão de Fuego à noite"],"madbcn":["Exterior_of_the_Sagrada_Família.jpg","Reda Kerbush","CC BY-SA 4.0","Sagrada Família"],"madlis":["Tram-lisbon-street.jpg","Mdiagom","ver licença na fonte","Bonde de Lisboa"],"europa3":["Eiffel_Tower_seen_from_the_Palais_de_Chaillot.jpg","DiscoA340","ver licença na fonte","Torre Eiffel"]};
 function renderList(){
  $('#list').innerHTML=dest.map(d=>{const s=S[d.id],p=P[d.id],c=d.custo_estimado;
-  const top=`<div class="top" style="--cc:${s.c};--ct:${s.t}"><span class="e" aria-hidden="true">${s.e}</span><div><div class="pais">${esc(d.pais)}</div><h3>${esc(d.nome)}</h3></div><span class="fx">${p?FXS[d.faixa]:'Em pesquisa'}</span></div>`;
+  const f=PHOTO[d.id], file=encodeURIComponent(f[0]), source='https://commons.wikimedia.org/wiki/File:'+file, image='https://commons.wikimedia.org/wiki/Special:FilePath/'+file+'?width=960';
+  const top=`<div class="photo" style="--cc:${s.c}"><span class="fallback" aria-hidden="true">${s.e}</span><img src="${image}" alt="${esc(f[3])}" loading="lazy" decoding="async" onerror="this.hidden=true"><span class="tag">${esc(d.tipos.map(t=>t[0].toUpperCase()+t.slice(1)).join(' · '))}</span><a class="credit" href="${source}" target="_blank" rel="noopener" aria-label="Foto: ${esc(f[1])}, ${esc(f[2])}">© foto</a></div><div class="top"><span class="e" aria-hidden="true">${s.e}</span><div><div class="pais">${esc(d.pais)}</div><h3>${esc(d.nome)}</h3></div></div>`;
   const src=V[d.id]||{};
   const btns=`<div class="go">${Object.keys(src).map(k=>`<button type="button" data-src="${k}" aria-expanded="false">${k}</button>`).join('')}${H[d.id]?`<button type="button" data-src="Airbnb" aria-expanded="false">${H[d.id].lb||'🏠 Airbnb'}</button>`:''}</div><div class="fl" hidden></div>`;
-  const body=p?`<p class="s">${esc(d.slogan)}</p>
-   <div class="when">📅 <b>${s.q}</b> · ${p.n}<span>${s.qs}</span></div>
-   <div class="pp">Por pessoa, grupo de 4</div>
-   <dl class="lines">
-    <div><dt>✈️ Passagem</dt><dd><b>${p.ps}</b><small>${esc(p.cia)}</small></dd></div>
-    <div><dt>🏠 Hospedagem</dt><dd><b>${p.h}</b><small>${esc(p.ht)}</small></dd></div>
-    ${p.t?`<div><dt>🚆 Transporte</dt><dd><b>${p.t}</b><small>${esc(p.tt)} · estimativa</small></dd></div>`:''}
-    <div><dt>🎟️ Passeios</dt><dd><b>${p.x}</b><small>${esc(p.xt)}</small></dd></div>
-   </dl>`
-  :`<p class="s">${esc(d.slogan)}</p>
-   <div class="price"><b>${R(c.min)}–${R(c.max).replace('R$','')}</b><small>por pessoa (estimativa)</small></div>
-   <div class="row"><div><small>Quando</small><b>${s.q}</b><small>${s.qs}</small></div><div><small>Duração</small><b>${s.d}</b></div></div>
-   <div class="voo">${s.v?`✈️ Voo ida e volta: <b>${s.v}</b> <span>${s.vs}</span> <em>(${s.vd})</em>`:'✈️ Voo: ainda sem tarifa para 2027'}</div>
-   <p class="wip">Preços reais em pesquisa.</p>`;
-  return `<article class="c rv" id="${esc(d.id)}">${top}<div class="bd">${body}${btns}<button class="vote" data-vote="${esc(d.id)}" aria-pressed="false" disabled>👍 Quero ir <small></small></button></div></article>`}).join('');
+  const body=`<p class="s">${esc(d.slogan)}</p><div class="when">📅 <b>${s.q}</b> · ${p.n}<span>${s.qs}</span></div><div class="costs"><div><small>✈️ Passagem</small><b>${p.ps}</b></div><div><small>🏠 Hospedagem</small><b>${p.h}</b></div><div><small>🎟️ Passeios</small><b>${p.x}</b></div>${p.t?`<div><small>🚆 Transporte</small><b>${p.t}</b></div>`:''}</div><p class="costs-note">Por pessoa, grupo de 4 · valores de referência, sujeitos a mudança</p><details class="more"><summary>Ver gastos e detalhes</summary><dl class="lines"><div><dt>✈️ Passagem</dt><dd><b>${p.ps}</b><small>${esc(p.cia)}</small></dd></div><div><dt>🏠 Hospedagem</dt><dd><b>${p.h}</b><small>${esc(p.ht)}</small></dd></div>${p.t?`<div><dt>🚆 Transporte</dt><dd><b>${p.t}</b><small>${esc(p.tt)}</small></dd></div>`:''}<div><dt>🎟️ Passeios</dt><dd><b>${p.x}</b><small>${esc(p.xt)}</small></dd></div></dl>${btns}<p class="costs-note">Foto: <a href="${source}" target="_blank" rel="noopener">${esc(f[1])} · ${esc(f[2])}</a> (recorte de exibição). Alimentação, seguro e despesas não listadas à parte.</p></details>`;
+  return `<article class="c" id="${esc(d.id)}">${top}<div class="bd">${body}<button class="vote" data-vote="${esc(d.id)}" aria-pressed="false">＋ Quero ir</button></div></article>`}).join('');
  observe();
 }
 $('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(!b)return;
@@ -460,42 +449,71 @@ renderList();
 /* Supabase do projeto viagens-2027 (chave publishable: pode ficar pública) */
 const SB_URL='https://uyrwbtyknosskfxoiiuk.supabase.co',SB_KEY='sb_publishable_6_RFk2COGDNPKMC_1Dnnog_RWxbk8qT';
 const MAX=3,IDS=dest.map(d=>d.id),NM=Object.fromEntries(dest.map(d=>[d.id,d.nome]));
-let mine=[],votes=[],ready=false,saving=false,again=false;
-const nameIn=$('#vname'),vst=$('#vst');
-let me=null;try{me=localStorage.getItem('v27id');if(!me){me=crypto.randomUUID();localStorage.setItem('v27id',me)}}catch(e){me=crypto.randomUUID()}
-const clean=v=>({name:String(v&&v.name||'').slice(0,30).trim()||'Alguém',picks:(Array.isArray(v&&v.picks)?v.picks:[]).filter((p,i,a)=>IDS.includes(p)&&a.indexOf(p)===i).slice(0,MAX),mine:!!(v&&v.mine)});
-const rpc=(fn,body)=>fetch(`${SB_URL}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})}).then(r=>{if(!r.ok)throw new Error(r.status);return r.status===204?null:r.json()});
-function paint(){
- const all=votes.filter(v=>!v.mine).concat(mine.length?[{name:nameIn.value.trim()||'Alguém',picks:mine}]:[]);
- const cnt={};all.forEach(v=>v.picks.forEach(p=>cnt[p]=(cnt[p]||0)+1));
- document.querySelectorAll('[data-vote]').forEach(b=>{const id=b.dataset.vote,on=mine.includes(id);
-  b.setAttribute('aria-pressed',on);b.disabled=!ready||(!on&&mine.length>=MAX);
-  b.firstChild.textContent=on?'✓ Você quer ir ':'👍 Quero ir ';b.querySelector('small').textContent=cnt[id]?`· ${cnt[id]} voto${cnt[id]>1?'s':''}`:''});
- if(ready)vst.innerHTML=mine.length?`Seus votos: ${mine.length} de ${MAX} · <a href="#resultado">ver resultado</a>`:`Toque em “👍 Quero ir” nos destinos. <a href="#resultado">Ver resultado</a>`;
- const n=all.length,top=Math.max(1,...Object.values(cnt));
- if(ready)$('#rsub').textContent=n?`${n} ${n>1?'pessoas votaram':'pessoa votou'}. Atualiza sozinho.`:'Ninguém votou ainda. Seja o primeiro!';
- const rank=IDS.filter(id=>cnt[id]).sort((a,b)=>cnt[b]-cnt[a]||IDS.indexOf(a)-IDS.indexOf(b));
- $('#rlist').innerHTML=rank.map(id=>`<div class="rr"><div class="t">${S[id].e} ${esc(NM[id])}<span>${cnt[id]} voto${cnt[id]>1?'s':''}</span></div><div class="bar"><i style="width:${cnt[id]/top*100}%"></i></div><small>${all.filter(v=>v.picks.includes(id)).map(v=>esc(v.name)).join(', ')}</small></div>`).join('');
-}
-function save(){
- if(saving){again=true;return}saving=true;
- rpc('cast_vote',{p_voter:me,p_name:nameIn.value.trim().slice(0,30),p_picks:mine})
-  .then(()=>{saving=false;if(again){again=false;save()}})
-  .catch(()=>{saving=false;again=false;vst.textContent='Não deu pra salvar seu voto agora. Tente de novo.'});
-}
-function load(first){
- return rpc('get_votes',{p_voter:me}).then(r=>{
-  votes=(Array.isArray(r)?r:[]).map(clean);
-  if(first){const m=votes.find(v=>v.mine);if(m){mine=m.picks;try{if(!nameIn.value&&m.name!=='Alguém')nameIn.value=m.name}catch(e){}}ready=true}
-  paint()});
-}
-$('#list').addEventListener('click',e=>{const b=e.target.closest('[data-vote]');if(!b||b.disabled)return;
- if(!nameIn.value.trim()){nameIn.classList.remove('need');void nameIn.offsetWidth;nameIn.classList.add('need');nameIn.scrollIntoView({block:'center'});nameIn.focus({preventScroll:true});vst.textContent='Coloque seu nome primeiro 👆';return}
- const id=b.dataset.vote;mine=mine.includes(id)?mine.filter(x=>x!==id):[...mine,id].slice(0,MAX);paint();save()});
-nameIn.addEventListener('change',()=>{if(mine.length){paint();save()}});
-if(!SB_URL.startsWith('https://')){vst.textContent='Votação em breve.';$('#rsub').textContent='A votação abre em breve.'}
-else{load(true).catch(()=>{vst.textContent='Não deu pra carregar a votação. Tente abrir de novo.';$('#rsub').textContent='Resultado indisponível agora.'});
- setInterval(()=>{if(!document.hidden&&ready&&!saving)load(false).catch(()=>{})},8000)}
+(function voting(){
+ let mine=[],votes=[],ready=false,saving=false,loading=false,confirmed=null,feedback='',error=false,filter='Todos',revision=0;
+ const nameIn=$('#vname'),vst=$('#vst'),review=$('#review');
+ const demo=location.hostname!=='matheusgregorio.github.io'||new URLSearchParams(location.search).has('demo')||location.pathname.includes('/preview');
+ $('#previewnote').hidden=!demo;
+ const storeKey=demo?'v27-demo-voter':'v27id';let me;
+ const uuid=()=>globalThis.crypto?.randomUUID?.()||'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const n=Math.random()*16|0;return(c==='x'?n:(n&3|8)).toString(16)});
+ try{me=localStorage.getItem(storeKey)||uuid();localStorage.setItem(storeKey,me)}catch{me=uuid()}
+ const clean=v=>({name:String(v?.name||'').slice(0,30).trim()||'Alguém',picks:(Array.isArray(v?.picks)?v.picks:[]).filter((p,i,a)=>IDS.includes(p)&&a.indexOf(p)===i).slice(0,MAX),mine:!!v?.mine});
+ let demoBallot=null;
+ if(demo)try{demoBallot=JSON.parse(localStorage.getItem('v27-demo-ballot')||'null')}catch{}
+ async function rpc(fn,body){
+   if(demo){
+    if(fn==='get_votes')return demoBallot?[{...demoBallot,mine:true}]:[];
+    if(fn==='cast_vote'){demoBallot={name:body.p_name,picks:[...body.p_picks]};try{localStorage.setItem('v27-demo-ballot',JSON.stringify(demoBallot))}catch{}return null}
+   }
+   const r=await fetch(`${SB_URL}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{}),signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error(r.status);return r.status===204?null:r.json()
+ }
+ const same=()=>confirmed&&mine.length===confirmed.picks.length&&mine.every(x=>confirmed.picks.includes(x));
+ function status(msg='',bad=false){feedback=msg;error=bad;vst.textContent=msg;vst.classList.toggle('error',bad)}
+ function paint(){
+   document.querySelectorAll('[data-vote]').forEach(b=>{const on=mine.includes(b.dataset.vote);b.setAttribute('aria-pressed',on);b.textContent=on?'✓ Selecionado · remover':'＋ Quero ir';b.disabled=saving;b.closest('.c').classList.toggle('chosen',on)});
+   $('#count').textContent=`${mine.length} de ${MAX}`;
+   $('#segments').innerHTML=Array.from({length:MAX},(_,i)=>`<i class="${i<mine.length?'on':''}"></i>`).join('');
+   $('#picks').innerHTML=mine.map(id=>`<button data-remove="${id}" aria-label="Remover ${esc(NM[id])}" ${saving?'disabled':''}>${S[id].e} ${esc(NM[id])} ×</button>`).join('');
+   $('#confirm').disabled=saving||!ready||(!mine.length&&!confirmed);
+   $('#confirm').textContent=saving?'Enviando…':same()?'Ver meus votos':!mine.length?(confirmed?'Revisar remoção dos votos':'Escolha até 3 destinos'):`Confirmar ${mine.length} ${mine.length===1?'escolha':'escolhas'}`;
+   $('#retry').hidden=ready||loading;
+   vst.textContent=feedback||(same()?'Votos registrados. Você pode editar suas escolhas.':mine.length?'Escolhas ainda não enviadas.':ready?'Selecione os destinos que você toparia.':'Carregando votação…');
+   vst.classList.toggle('error',error);
+   const all=votes.filter(v=>!v.mine).concat(confirmed?.picks.length?[confirmed]:[]);
+   const counts={};all.forEach(v=>v.picks.forEach(p=>counts[p]=(counts[p]||0)+1));const n=all.length;
+   $('#rsub').textContent=!ready?(loading?'Carregando…':'Resultado indisponível.'):n?`${n} ${n===1?'pessoa votou':'pessoas votaram'} · ${demo?'simulação local':'atualiza a cada 8 segundos'}`:'Ninguém votou ainda. Seja o primeiro!';
+   const rank=IDS.filter(id=>counts[id]).sort((a,b)=>counts[b]-counts[a]||IDS.indexOf(a)-IDS.indexOf(b));
+   $('#rlist').innerHTML=rank.map(id=>`<div class="rr"><div class="t"><div>${S[id].e} ${esc(NM[id])}</div><span>${counts[id]} ${counts[id]===1?'voto':'votos'}</span></div><div class="bar"><i style="width:${counts[id]/n*100}%"></i></div><small>${Math.round(counts[id]/n*100)}% dos participantes · ${all.filter(v=>v.picks.includes(id)).map(v=>esc(v.name)).join(', ')}</small></div>`).join('');
+   const success=$('#success');success.hidden=!confirmed?.picks.length;
+   success.innerHTML=confirmed?.picks.length?`<strong>✓ Votos registrados${demo?' (teste)':''}!</strong><p>${confirmed.picks.map(id=>esc(NM[id])).join(' · ')}</p><button class="textbutton" id="edit">Editar minhas escolhas</button>`:'';
+ }
+ async function load(first=false){
+   if(loading||saving)return;loading=true;const rev=revision;paint();
+   try{const data=await rpc('get_votes',{p_voter:me});if(rev!==revision)return;if(!Array.isArray(data))throw Error('Resposta inválida');votes=data.map(clean);const own=votes.find(v=>v.mine);if(first){confirmed=own||null;if(own){mine=[...own.picks];nameIn.value=own.name}ready=true;status()}else{confirmed=own||null}}
+   catch{if(first){ready=false;status('Não foi possível carregar. Tente novamente.',true)}}
+   finally{loading=false;paint()}
+ }
+ function toggle(id){if(saving)return;if(mine.includes(id)){mine=mine.filter(x=>x!==id);status()}else if(mine.length>=MAX){status('Limite de 3. Remova uma escolha para trocar.',true)}else{mine=[...mine,id];status()}paint()}
+ $('#list').addEventListener('click',e=>{const b=e.target.closest('[data-vote]');if(b)toggle(b.dataset.vote)});
+ $('#picks').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(b)toggle(b.dataset.remove)});
+ $('#retry').onclick=()=>load(true);
+ $('#confirm').onclick=()=>{if(same()){$('#resultado').scrollIntoView();return}$('#reviewpicks').innerHTML=mine.length?mine.map(id=>`<li>${S[id].e} ${esc(NM[id])}</li>`).join(''):'<li>Remover todos os seus votos</li>';$('#send').textContent=mine.length?'Enviar meus votos':'Remover meus votos';$('#formstatus').textContent='';review.showModal()};
+ $('#close').onclick=()=>{if(!saving)review.close()};review.addEventListener('cancel',e=>{if(saving)e.preventDefault()});
+ $('#voteform').addEventListener('submit',async e=>{e.preventDefault();if(saving||!ready)return;const name=nameIn.value.trim().slice(0,30);if(!name){$('#formstatus').textContent='Informe seu nome ou apelido.';nameIn.focus();return}const picks=[...mine];saving=true;revision++;$('#send').disabled=true;$('#close').disabled=true;nameIn.disabled=true;$('#formstatus').textContent='Enviando…';paint();
+  try{await rpc('cast_vote',{p_voter:me,p_name:name,p_picks:picks});confirmed=picks.length?{name,picks,mine:true}:null;saving=false;status(picks.length?'Votos registrados!':'Votos removidos.');review.close();paint();$('#resultado').scrollIntoView();load(false)}
+  catch{saving=false;$('#formstatus').textContent='Não deu para salvar. Suas escolhas foram preservadas. Tente novamente.';status('Não foi possível salvar. Tente novamente.',true)}
+  finally{$('#send').disabled=false;$('#close').disabled=false;nameIn.disabled=false;paint()}
+ });
+ $('#success').addEventListener('click',e=>{if(e.target.closest('#edit')){status('Altere suas escolhas e confirme novamente.');paint();$('#votar').scrollIntoView()}});
+ const filters=['Todos','Neve','Aventura','Cultura','Cidade'];
+ $('#filters').innerHTML=filters.map(f=>`<button class="chip" data-filter="${f}" aria-pressed="${f===filter}">${f}</button>`).join('');
+ function applyFilter(){document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===filter));dest.forEach(d=>document.getElementById(d.id).hidden=filter!=='Todos'&&!d.tipos.includes(filter.toLowerCase()))}
+ $('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(b){filter=b.dataset.filter;applyFilter()}});
+ function view(compact){$('#list').classList.toggle('compact',compact);$('#explore').setAttribute('aria-pressed',!compact);$('#compare').setAttribute('aria-pressed',compact)}
+ $('#explore').onclick=()=>view(false);$('#compare').onclick=()=>view(true);
+ $('#cal').addEventListener('click',e=>{if(e.target.closest('a')){filter='Todos';applyFilter()}});
+ load(true);setInterval(()=>{if(!document.hidden&&ready&&!saving)load(false)},8000);
+})();
 }
 </script>
 </body>
