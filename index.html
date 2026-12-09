@@ -100,7 +100,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .vote:disabled{opacity:.45}
 .vote small{font-weight:500;opacity:.9}
 </style>
-<div id="previewnote" class="previewnote" hidden>Prévia de UX · os votos são simulados neste navegador</div><section id="screen-destinos" class="screen"><section class="tools" id="destino-tools"><h2>Bora viajar?</h2><p>Escolha até 3 viagens que você toparia fazer com a galera.</p><p class="gallery-note">Valores estimados por pessoa. Toque em “Ver detalhes” para consultar ofertas e informações da viagem.</p><button class="calendarlink" data-route="quando">Calendário 2027 ↗</button><p id="explore-status" role="status" aria-live="polite" hidden></p><div class="filters" id="filters" aria-label="Filtrar destinos"></div><div class="views" aria-label="Modo de visualização"><button id="explore" aria-pressed="true">Explorar</button><button id="compare" aria-pressed="false">Comparar</button></div></section>
+<div id="previewnote" class="previewnote" hidden>Prévia de UX · os votos são simulados neste navegador</div><section id="screen-destinos" class="screen"><section class="tools" id="destino-tools"><h2>Bora viajar?</h2><p>Escolha até 3 viagens que você toparia fazer com a galera.</p><p class="gallery-note">Valores estimados por pessoa. Toque em “Ver detalhes” para consultar ofertas e informações da viagem.</p><button class="calendarlink" data-route="quando">Calendário 2027 ↗</button><p id="explore-status" role="status" aria-live="polite" hidden></p><div class="filters" id="filters" aria-label="Filtrar destinos"></div></section>
 <div id="gallery" class="gallery"></div><div class="screenfoot"><button class="primary" data-route="votar">Revisar minhas escolhas →</button></div></section><section id="screen-detail" class="screen" hidden><button class="backlink" data-route="destinos">← Todos os destinos</button><div class="list" id="list"></div><div class="screenfoot"><button class="primary" data-route="votar">Ver meu voto →</button></div></section>
 
 <style>
@@ -558,8 +558,6 @@ const MAX=3,IDS=dest.map(d=>d.id),NM=Object.fromEntries(dest.map(d=>[d.id,d.nome
  $('#filters').innerHTML=filters.map(f=>`<button class="chip" data-filter="${f}" aria-pressed="${f===filter}">${f}</button>`).join('');
  function applyFilter(){document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===filter));let shown=0;dest.forEach(d=>{const visible=filter==='Todos'||(filter==='Europa'?['madbcn','madlis','europa3'].includes(d.id):d.tipos.includes(filter.toLowerCase()));document.querySelector('[data-trip="'+d.id+'"]').hidden=!visible;if(visible)shown++});$('#gallery-empty').hidden=shown>0}
  $('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(b){filter=b.dataset.filter;applyFilter()}});
- function view(compact){$('#gallery').classList.toggle('comparison',compact);$('#explore').setAttribute('aria-pressed',!compact);$('#compare').setAttribute('aria-pressed',compact)}
- $('#explore').onclick=()=>view(false);$('#compare').onclick=()=>view(true);
  $('#cal').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();route('detail',a.hash.slice(1))}});fromHash();
  load(true);setInterval(()=>{if(!document.hidden&&ready&&!saving)load(false)},8000);
 })();
