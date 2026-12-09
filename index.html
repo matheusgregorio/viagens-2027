@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Viagens 2027 com a galera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: convite de viagem entre amigos, curto e animado
+   IDEA: um cardápio de viagens, um cartão colorido por destino
+   PICTURE: um emoji grande por destino sobre a cor do lugar
+   COLOUR and TYPE: coral de pôr do sol + uma cor por destino; Anton + DM Sans
+   LAYOUT: só celular, uma coluna de até 480px */
+:root{color-scheme:light;--bg:#f4f2ee;--ink:#121417;--mut:#5b6068;--card:#fff;--line:#e4e1db;--co:#ff5436}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:480px;margin:0 auto}
+h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.02;margin:0}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+.rv{transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}.js .rv:not(.in){opacity:0;transform:translateY(24px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body><main>
+
+<style>
+.hero{background:var(--co);color:#fff;padding:44px 20px 34px;border-radius:0 0 28px 28px}
+.hero h1{font-size:76px;line-height:.9}
+.hero p{font-size:19px;margin:12px 0 22px}
+.emo{display:flex;flex-wrap:wrap;gap:2px;font-size:26px;line-height:1;margin-bottom:22px}
+.emo span{display:inline-block;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;background:#fff;color:#121417;font-weight:700;text-decoration:none}
+</style>
+<header class="hero">
+  <div class="emo" id="emo" aria-hidden="true"></div>
+  <h1>Viagens 2027</h1>
+  <p>9 opções pra galera. Escolha a sua.</p>
+  <a class="cta" href="#destinos">Ver destinos ↓</a>
+</header>
+
+<style>
+.list{display:grid;gap:16px;padding:20px 16px 8px}
+.c{background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 10px 28px -18px rgba(0,0,0,.4)}
+.top{position:relative;display:flex;align-items:center;gap:14px;padding:24px 18px 20px;background:var(--cc);color:var(--ct)}
+.top .e{font-size:58px;line-height:1;flex:none}
+.top .pais{font-size:13px;font-weight:700;opacity:.8}
+.top h3{font-size:34px}
+.top .fx{position:absolute;top:12px;right:12px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(0,0,0,.18)}
+.bd{padding:16px 18px 18px}
+.bd p.s{margin:0 0 14px;color:var(--mut);font-size:15px}
+.price{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.price b{font-family:Anton,sans-serif;font-weight:400;font-size:30px;white-space:nowrap}
+.price small{font-size:13px;color:var(--mut)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0;padding:12px 0;border-block:1.5px dashed var(--line)}
+.row small{display:block;font-size:12px;color:var(--mut)}
+.row b{font-size:16px}
+.voo{font-size:14px}
+.voo span{font-size:12px;font-weight:700;padding:1px 7px;border-radius:5px;border:1px solid currentColor;margin-left:4px;white-space:nowrap}
+.voo span.ok{background:#17a34a;border-color:#17a34a;color:#fff}
+.voo em{font-style:normal;color:var(--mut)}
+.go{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.go button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border-radius:12px;border:0;background:var(--bg);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.go button[aria-expanded=true]{background:var(--ink);color:var(--bg)}
+.fl{margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--bg);animation:op .35s ease}
+@keyframes op{from{opacity:0;transform:translateY(-6px)}}
+.fl .hd{font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}
+.fl .f{padding:10px 0;border-top:1px solid var(--line)}
+.fl .f:first-of-type{border-top:0}
+.fl .nt{margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.fl .f b{font-family:Anton,sans-serif;font-weight:400;font-size:22px;line-height:1.1}
+.fl .f div{font-size:14px}.fl .f small{display:block;font-size:13px;color:var(--mut)}
+.when{font-size:16px;padding:10px 12px;border-radius:12px;background:var(--bg);display:flex;flex-wrap:wrap;gap:4px 6px;align-items:baseline}
+.when span{flex-basis:100%;font-size:13px;color:var(--mut);padding-left:24px}
+.pp{font-size:12px;font-weight:700;color:var(--mut);margin:16px 0 2px}
+.lines{margin:0}
+.lines div{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.lines div:last-child{border-bottom:0}
+.lines dt{font-size:15px;white-space:nowrap}
+.lines dd{margin:0;text-align:right}
+.lines b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:24px;line-height:1.1;white-space:nowrap}
+.lines small{display:block;font-size:12.5px;color:var(--mut);line-height:1.35}
+.lines small a{color:inherit}
+.wip{margin:10px 0 0;font-size:13px;color:var(--mut)}
+.empty{text-align:center;color:var(--mut);padding:30px}
+</style>
+
+<style>
+.vb{margin:18px 16px 4px;padding:18px;border-radius:22px;background:var(--card);box-shadow:0 10px 28px -18px rgba(0,0,0,.4)}
+.vb h2{font-size:32px}
+.vb p{margin:6px 0 12px;color:var(--mut);font-size:15px}
+.vb label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.vb input{width:100%;font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.vb input:focus{outline:none;border-color:var(--co)}
+.vb input.need{border-color:var(--co);animation:shk .4s}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.vst{margin-top:10px;font-size:14px;font-weight:700}
+.vst a{color:var(--co)}
+.vote{width:100%;margin-top:10px;min-height:50px;border:0;border-radius:14px;background:var(--co);color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s}
+.vote:active{transform:scale(.97)}
+.vote[aria-pressed=true]{background:#17a34a}
+.vote:disabled{opacity:.45}
+.vote small{font-weight:500;opacity:.9}
+</style>
+<section class="vb" id="votar">
+  <h2>🗳️ Vote!</h2>
+  <p>Escolha até 3 destinos que você toparia. Seu nome aparece no resultado.</p>
+  <label for="vname">Seu nome</label>
+  <input id="vname" maxlength="30" autocomplete="given-name" placeholder="Como a galera te chama">
+  <div class="vst" id="vst">Carregando votação…</div>
+</section>
+<section id="destinos">
+  <div class="list" id="list"></div>
+</section>
+
+<style>
+.cal{padding:36px 16px 10px}
+.cal h2{font-size:40px;margin-bottom:14px}
+.mrow{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.mrow .m{font-family:Anton,sans-serif;font-size:26px;line-height:1.1;color:var(--co)}
+.mrow a{display:flex;justify-content:space-between;gap:10px;text-decoration:none;font-weight:700;padding:5px 0}
+.mrow a span{font-weight:400;color:var(--mut);white-space:nowrap}
+footer{padding:24px 16px 48px;font-size:13px;color:var(--mut)}
+footer p{margin:0}
+</style>
+<style>
+.res{padding:36px 16px 0}
+.res h2{font-size:40px;margin-bottom:6px}
+.res .sub{color:var(--mut);font-size:15px;margin:0 0 14px}
+.rr{padding:12px 0;border-top:1px solid var(--line)}
+.rr .t{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.rr .t span{white-space:nowrap}
+.bar{height:12px;border-radius:99px;background:var(--line);margin:8px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--co);transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.rr:first-of-type .bar i{background:#17a34a}
+.rr small{display:block;font-size:13px;color:var(--mut)}
+</style>
+<section class="res" id="resultado">
+  <h2>📊 Resultado</h2>
+  <p class="sub" id="rsub">Carregando…</p>
+  <div id="rlist"></div>
+</section>
+<section class="cal" id="quando">
+  <h2 class="rv">2027 no calendário</h2>
+  <div id="cal"></div>
+</section>
+<footer><p>Preços reais pesquisados em 09/12/2026, por pessoa num grupo de 4. Passagem ida e volta saindo de São Paulo (GRU), achada no Google Voos, Skyscanner ou Melhores Destinos; a Decolar não mostrou preço pra essas datas e o Google Voos não mostrou novembro. Hospedagem é a opção mais barata por pessoa: Airbnb pra 4 na América do Sul e Central, hostels na Europa. Transporte entre cidades na Europa é estimativa, porque novembro/2027 ainda não está à venda. Preços mudam todo dia.</p></footer>
+
+</main>
+<script type="application/json" id="data">{
+ "titulo": "Viagens 2027 com a galera",
+ "pesquisado_em": "09/12/2026",
+ "obs": "Valores por pessoa, saindo de São Paulo, dividindo hospedagem com amigos. 'Voo confirmado' = tarifa aberta no site da companhia em 09/12/2026; 'voo listado' = preço visto em buscador, sem checkout; 'estimativa' = cálculo aproximado. Preços mudam todo dia.",
+ "faixas": [
+  {
+   "nome": "Baratas",
+   "desc": "a partir de ~R$2.000"
+  },
+  {
+   "nome": "Intermediárias",
+   "desc": "~R$3.500 a R$6.500"
+  },
+  {
+   "nome": "Grandes viagens",
+   "desc": "R$4.500 a R$10.000"
+  }
+ ],
+ "tipos": [
+  "neve",
+  "aventura",
+  "cultura",
+  "cidade"
+ ],
+ "destinos": [
+  {
+   "id": "lapaz",
+   "nome": "La Paz + Salar de Uyuni",
+   "pais": "Bolívia",
+   "faixa": "Baratas",
+   "tipos": [
+    "aventura"
+   ],
+   "duracao": "8–10 dias",
+   "slogan": "Teleféricos sobre La Paz e 3 dias de 4x4 pelo maior deserto de sal do mundo.",
+   "custo_estimado": {
+    "min": 3200,
+    "max": 4500,
+    "status": "estimativa",
+    "fonte": "ChatGPT (estimativa por pessoa, saindo de SP)"
+   },
+   "preco_alvo_passagem": null
+  },
+  {
+   "id": "atacama",
+   "nome": "Deserto do Atacama",
+   "pais": "Chile",
+   "faixa": "Intermediárias",
+   "tipos": [
+    "aventura"
+   ],
+   "duracao": "7–9 dias",
+   "slogan": "Vale da Lua no pôr do sol, gêiseres ao amanhecer e o céu mais estrelado do planeta.",
+   "custo_estimado": {
+    "min": 3500,
+    "max": 5000,
+    "status": "estimativa",
+    "fonte": "ChatGPT (estimativa por pessoa, saindo de SP)"
+   },
+   "preco_alvo_passagem": 1600
+  },
+  {
+   "id": "bariloche",
+   "nome": "Bariloche",
+   "pais": "Argentina",
+   "faixa": "Intermediárias",
+   "tipos": [
+    "neve"
+   ],
+   "duracao": "5–7 dias",
+   "slogan": "Lagos azuis da Patagônia, mirantes nos cerros e chocolate quente no fim do dia.",
+   "custo_estimado": {
+    "min": 3800,
+    "max": 5500,
+    "status": "estimativa",
+    "fonte": "ChatGPT (estimativa por pessoa, saindo de SP)"
+   },
+   "preco_alvo_passagem": 1700
+  },
+  {
+   "id": "cusco",
+   "nome": "Cusco + Machu Picchu",
+   "pais": "Peru",
+   "faixa": "Intermediárias",
+   "tipos": [
+    "aventura",
+    "cultura"
+   ],
+   "duracao": "8–10 dias",
+   "slogan": "Machu Picchu, a Montanha Colorida e a Laguna Humantay, em plena estação seca.",
+   "custo_estimado": {
+    "min": 4000,
+    "max": 6500,
+    "status": "estimativa",
+    "fonte": "ChatGPT (estimativa por pessoa, saindo de SP)"
+   },
+   "preco_alvo_passagem": 1700
+  },
+  {
+   "id": "guatemala",
+   "nome": "Guatemala",
+   "pais": "Guatemala",
+   "faixa": "Intermediárias",
+   "tipos": [
+    "aventura",
+    "cultura"
+   ],
+   "duracao": "8–10 dias",
+   "slogan": "Dormir no Acatenango vendo o Vulcão de Fuego cuspir lava. Depois, Antigua e o Lago Atitlán.",
+   "custo_estimado": {
+    "min": 4000,
+    "max": 5500,
+    "status": "estimativa",
+    "fonte": "ChatGPT (estimativa por pessoa, saindo de SP)"
+   },
+   "preco_alvo_passagem": 2000
+  },
+  {
+   "id": "ushuaia",
+   "nome": "Ushuaia",
+   "pais": "Argentina",
+   "faixa": "Grandes viagens",
+   "tipos": [
+    "neve",
+    "aventura"
+   ],
+   "duracao": "6–8 dias",
+   "slogan": "O fim do mundo: trekking na neve, Canal Beagle e o farol Les Eclaireurs.",
+   "custo_estimado": {
+    "min": 4500,
+    "max": 6500,
+    "status": "estimativa",
+    "fonte": "ChatGPT (estimativa por pessoa, saindo de SP)"
+   },
+   "preco_alvo_passagem": 1800
+  },
+  {
+   "faixa": "Grandes viagens",
+   "tipos": [
+    "cultura",
+    "cidade"
+   ],
+   "custo_estimado": {
+    "min": 0,
+    "max": 0,
+    "status": "estimativa",
+    "fonte": ""
+   },
+   "id": "madbcn",
+   "nome": "Madri + Barcelona",
+   "pais": "Europa · Roteiro B",
+   "duracao": "7 noites",
+   "slogan": "Prado e tapas em Madri, depois Gaudí e praia urbana em Barcelona. O roteiro europeu mais em conta."
+  },
+  {
+   "faixa": "Grandes viagens",
+   "tipos": [
+    "cultura",
+    "cidade"
+   ],
+   "custo_estimado": {
+    "min": 0,
+    "max": 0,
+    "status": "estimativa",
+    "fonte": ""
+   },
+   "id": "madlis",
+   "nome": "Madri + Lisboa",
+   "pais": "Europa · Roteiro A",
+   "duracao": "7 noites",
+   "slogan": "Prado e Palácio Real em Madri, depois Belém, Sintra e os bondinhos de Lisboa."
+  },
+  {
+   "faixa": "Grandes viagens",
+   "tipos": [
+    "cultura",
+    "cidade"
+   ],
+   "custo_estimado": {
+    "min": 0,
+    "max": 0,
+    "status": "estimativa",
+    "fonte": ""
+   },
+   "id": "europa3",
+   "nome": "Madri, Lisboa e Paris",
+   "pais": "Europa · Roteiro C",
+   "duracao": "10 noites",
+   "slogan": "10 dias, 3 países: do Prado a Belém, da Torre Eiffel ao Louvre."
+  }
+ ]
+}</script>
+<script>
+{
+document.documentElement.classList.add('js');
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=n=>'R$'+Number(n).toLocaleString('pt-BR');
+/* resumo curto por destino, tirado do arquivo */
+const S={
+ buenosaires:{e:'💃',c:'#7cc4ef',t:'#0b2233',q:'27–30 mai',qs:'Corpus Christi',m:5,d:'4–5 dias',v:'R$1.869',vs:'listado',vd:'datas de mar/27',a:'BUE',i:'2027-05-27',o:'2027-05-30',bnb:'Buenos-Aires--Argentina'},
+ lapaz:{e:'🚙',c:'#efe6f3',t:'#2b1a33',q:'4–12 set',qs:'feriado de 7/9',m:9,d:'8–10 dias',v:'',a:'LPB',i:'2027-09-04',o:'2027-09-12',bnb:'La-Paz--Bolivia'},
+ atacama:{e:'🏜️',c:'#d9693a',t:'#fff',q:'12–20 jun',qs:'férias',m:6,d:'7–9 dias',v:'R$1.301',vs:'listado',vd:'até Calama, jan/27',a:'CJC',i:'2027-06-12',o:'2027-06-20',bnb:'San-Pedro-de-Atacama--Chile'},
+ bariloche:{e:'🏔️',c:'#cde9f7',t:'#0b2a3a',q:'23–29 ago',qs:'férias',m:8,d:'5–7 dias',v:'R$2.857',vs:'listado',vd:'24–27 ago',a:'BRC',i:'2027-08-23',o:'2027-08-29',bnb:'Bariloche--Argentina'},
+ cusco:{e:'🦙',c:'#3d8c5c',t:'#fff',q:'16–24 ago',qs:'férias',m:8,d:'8–10 dias',v:'R$2.253',vs:'listado',vd:'fev–abr/27',a:'CUZ',i:'2027-08-16',o:'2027-08-24',bnb:'Cusco--Peru'},
+ guatemala:{e:'🌋',c:'#2b2730',t:'#ffd2c4',q:'13–22 nov',qs:'feriado de 15/11',m:11,d:'8–10 dias',v:'R$4.428',vs:'listado',vd:'11–21 jun',a:'GUA',i:'2027-11-13',o:'2027-11-22',bnb:'Antigua-Guatemala--Guatemala'},
+ ushuaia:{e:'❄️',c:'#1e4f7c',t:'#fff',q:'16–25 ago',qs:'férias',m:8,d:'6–8 dias',v:'R$2.847,85',vs:'confirmado',vd:'1–11 jun',a:'USH',i:'2027-08-16',o:'2027-08-25',bnb:'Ushuaia--Argentina'},
+ madbcn:{e:'🥘',c:'#f3c234',t:'#3a1a00',q:'1–8 nov',qs:'Madri 3 noites · Barcelona 4 noites',m:11,d:'7 noites'},
+ madlis:{e:'🚋',c:'#2f6db5',t:'#fff',q:'1–8 nov',qs:'Madri 3 noites · Lisboa 4 noites',m:11,d:'7 noites'},
+ europa3:{e:'🗼',c:'#3a3f8f',t:'#fff',q:'1–11 nov',qs:'Madri 2n · Lisboa 3n · Paris 3n · Madri 2n',m:11,d:'10 noites'}
+};
+/* preços reais (09/12/2026), por pessoa, grupo de 4 */
+const P={
+ buenosaires:{n:'3 noites',ps:'R$2.288',cia:'LATAM + Aerolíneas Argentinas',h:'R$329',ht:'Airbnb pra 4 em Palermo',x:'~R$680',xt:'estimativa'},
+ atacama:{n:'8 noites',ps:'R$2.435',cia:'LATAM + JetSMART · até Calama',h:'R$648',ht:'Airbnb pra 4 em San Pedro',x:'~R$1.500',xt:'estimativa'},
+ bariloche:{n:'6 noites',ps:'R$3.281',cia:'Aerolíneas Argentinas',h:'R$798',ht:'Airbnb pra 4',x:'~R$1.500',xt:'Circuito Chico, Cerro Campanario, Cerro Otto, Isla Victoria, Villa La Angostura e Rota dos 7 Lagos'},
+ ushuaia:{n:'9 noites',ps:'R$3.160',cia:'Aerolíneas Argentinas',h:'R$520',ht:'Airbnb pra 4',x:'~R$2.090',xt:'estimativa'},
+ guatemala:{n:'9 noites',ps:'R$4.413',cia:'Avianca',h:'R$719',ht:'Airbnb pra 4 em Antigua',x:'~R$1.140',xt:'inclui Acatenango com pernoite'},
+ cusco:{n:'8 noites',ps:'R$2.927',cia:'Avianca',h:'R$276',ht:'Airbnb pra 4',x:'~R$1.380',xt:'estimativa'},
+ lapaz:{n:'8 noites',ps:'R$2.459',cia:'Avianca',h:'R$284',ht:'Airbnb pra 4, La Paz + Uyuni',x:'~R$1.250–1.450',xt:'estimativa'},
+ madbcn:{n:'7 noites',ps:'R$3.908',cia:'Air China, direto GRU–Madri',h:'R$930',ht:'Hostels em Madri e Barcelona',t:'~R$235',tt:'Trem Ouigo Madri–Barcelona, ida e volta',x:'~R$316',xt:'Prado, Sagrada Família e Park Güell'},
+ madlis:{n:'7 noites',ps:'R$3.908',cia:'Air China, direto GRU–Madri',h:'R$1.097',ht:'Hostels em Madri e Lisboa',t:'~R$433',tt:'Ryanair Madri–Lisboa, ida e volta',x:'~R$510',xt:'Prado, Palácio Real, Belém/Jerónimos e Sintra'},
+ europa3:{n:'10 noites',ps:'R$3.908',cia:'Air China, direto GRU–Madri',h:'R$1.459',ht:'Hostels nas 3 cidades',t:'~R$620',tt:'3 voos low-cost entre as cidades',x:'~R$660',xt:'Prado, Belém/Jerónimos, Torre Eiffel e Louvre'}
+};
+/* voos achados por site (09/12/2026, ida e volta por pessoa, saindo de GRU) */
+const V={
+ atacama:{'Google Voos':[{p:'R$2.435',c:'LATAM + JetSMART',e:'1 escala em Santiago nos dois sentidos',h:'Ida: sai de GRU 01h00 ou 10h35 · Volta: sai de Calama 21h58'}],
+  'Skyscanner':[{p:'R$2.612',c:'LATAM',e:'Escala em Santiago'}]},
+ bariloche:{'Google Voos':[{p:'R$3.281',c:'Aerolíneas Argentinas',e:'Conexão em Buenos Aires (AEP)'},{p:'R$3.402',c:'LATAM',e:'Voo direto nos dois trechos'}]},
+ ushuaia:{'Google Voos':[{p:'R$3.160',c:'Aerolíneas Argentinas',e:'1 parada, com escala longa em Buenos Aires',h:'Sai de GRU às 20h20'},{p:'R$3.191 e R$3.316',c:'Aerolíneas Argentinas',e:'Escalas mais curtas'}],
+  'Melhores Destinos':[{p:'A partir de R$1.781',c:'Promoção',e:'Só vale para março a maio, não para agosto'}]},
+ cusco:{'Google Voos':[{p:'R$2.927',c:'Avianca',e:'1 parada em Bogotá'},{p:'R$3.006',c:'LATAM',e:'1 parada em Lima'}]},
+ lapaz:{'Google Voos':[{p:'R$2.459',c:'Avianca',e:'2 paradas (Bogotá e Cusco)'},{p:'R$2.467',c:'BoA',e:'1 parada em Santa Cruz (mais prática)'}]},
+ guatemala:{'Skyscanner':[{p:'R$4.413',c:'Avianca',e:'1 escala em Bogotá'}]},
+ madbcn:{'Skyscanner':[{p:'R$3.908',c:'Air China',e:'Voo direto GRU–Madri, ida e volta',h:'Mala de 23 kg inclusa (conferir na compra)'}],
+  'Outras opções':[{p:'~R$4.746',c:'Air France/KLM',e:'Chega em Madri e volta por Lisboa'},{p:'~R$4.500',c:'TAAG',e:'Via Luanda, com Lisboa no caminho'}]},
+ madlis:{'Skyscanner':[{p:'R$3.908',c:'Air China',e:'Voo direto GRU–Madri, ida e volta',h:'Mala de 23 kg inclusa (conferir na compra)'}],
+  'Outras opções':[{p:'~R$4.746',c:'Air France/KLM',e:'Chega em Madri e volta por Lisboa'},{p:'~R$4.500',c:'TAAG',e:'Via Luanda, com Lisboa no caminho'}]},
+ europa3:{'Skyscanner':[{p:'R$3.908',c:'Air China',e:'Voo direto GRU–Madri, ida e volta',h:'Mala de 23 kg inclusa (conferir na compra)'}],
+  'Outras opções':[{p:'~R$4.746',c:'Air France/KLM',e:'Chega em Madri e volta por Lisboa'},{p:'~R$4.500',c:'TAAG',e:'Via Luanda, com Lisboa no caminho'}]}
+};
+/* Airbnb escolhido (pra 4, pesquisa de 09/12/2026); só valores por pessoa */
+const H={
+ atacama:{L:[{n:'Chalés 2 Rio Pacsar',w:'San Pedro de Atacama · 8 noites',d:'2 quartos, 3 camas',r:'4,98 (312 avaliações)',p:'R$648',x:'Já com desconto semanal'}],ht:'~R$2.176'},
+ bariloche:{L:[{n:'Casa Tres Cerros',w:'Bariloche · 6 noites',d:'Casa inteira, 2 quartos e 2 banheiros',r:'4,88',p:'R$798'}],ht:'~R$2.340'},
+ ushuaia:{L:[{n:'DonAldo Casa',w:'Ushuaia · 9 noites',d:'Casa inteira, 2 quartos',r:'4,89',p:'R$520'}],ht:'~R$2.317'},
+ cusco:{L:[{n:'Apartamento inteiro',w:'Cusco · 8 noites',r:'4,79',p:'R$276'}]},
+ lapaz:{L:[{n:'Apartamento inteiro',w:'La Paz · 5 noites',r:'4,84',p:'R$200'},{n:'Hospedagem em Uyuni',w:'Uyuni · 1 noite',p:'R$84'}],x:'As 2 noites do tour no salar já vêm incluídas no passeio.'},
+ guatemala:{L:[{n:'Casa inteira',w:'Antigua · 9 noites',d:'2 quartos',r:'4,88 (145 avaliações)',p:'R$719'}]},
+ madbcn:{lb:'🛏️ Hostels',hd:'Hostels · valor por pessoa',L:[{n:'The Hat',w:'Madri · 3 noites',p:'R$575'},{n:'Kabul',w:'Barcelona · 4 noites',d:'Hostel de festa',p:'~R$355'}],x:'Airbnb no bairro de Gràcia (Barcelona) sairia R$714 por pessoa.'},
+ madlis:{lb:'🛏️ Hostels',hd:'Hostels · valor por pessoa',L:[{n:'The Hat',w:'Madri · 3 noites',p:'R$575'},{n:'Lost Inn',w:'Lisboa · 4 noites',p:'R$522'}],x:'Com Airbnb sairia R$801 em Madri + ~R$920 em Lisboa por pessoa.'},
+ europa3:{lb:'🛏️ Hostels',hd:'Hostels · valor por pessoa',L:[{n:'Hostel em Madri',w:'Madri · 4 noites (2 + 2)',p:'R$766'},{n:'Hostel em Lisboa',w:'Lisboa · 3 noites',p:'R$392'},{n:'Generator',w:'Paris · 3 noites',r:'7,7',p:'R$301'}],x:'Airbnb em Paris sairia R$1.158 por pessoa.'}
+};
+const FX=D.faixas.map(f=>f.nome),FXS={'Baratas':'Barata','Intermediárias':'Média','Grandes viagens':'Mais cara'};
+/* ordem e classificação pelos preços reais (passagem + hospedagem + passeios; a soma não aparece na página) */
+const ORD=['lapaz','atacama','cusco','madbcn','bariloche','ushuaia','madlis','guatemala','europa3'];
+const CAT={lapaz:'Baratas',atacama:'Baratas',cusco:'Baratas',madbcn:'Intermediárias',bariloche:'Intermediárias',ushuaia:'Intermediárias',madlis:'Intermediárias',guatemala:'Grandes viagens',europa3:'Grandes viagens'};
+D.destinos.forEach(d=>{if(CAT[d.id])d.faixa=CAT[d.id];if(d.id==='bariloche')d.slogan='Lagos azuis da Patagônia, mirantes nos cerros e chocolate quente no fim do dia.'});
+const dest=[...D.destinos].filter(d=>ORD.includes(d.id)).sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id));
+
+$('#emo').innerHTML=dest.map((d,i)=>`<span style="animation-delay:${i*.18}s">${S[d.id].e}</span>`).join('');
+
+
+function renderList(){
+ $('#list').innerHTML=dest.map(d=>{const s=S[d.id],p=P[d.id],c=d.custo_estimado;
+  const top=`<div class="top" style="--cc:${s.c};--ct:${s.t}"><span class="e" aria-hidden="true">${s.e}</span><div><div class="pais">${esc(d.pais)}</div><h3>${esc(d.nome)}</h3></div><span class="fx">${p?FXS[d.faixa]:'Em pesquisa'}</span></div>`;
+  const src=V[d.id]||{};
+  const btns=`<div class="go">${Object.keys(src).map(k=>`<button type="button" data-src="${k}" aria-expanded="false">${k}</button>`).join('')}${H[d.id]?`<button type="button" data-src="Airbnb" aria-expanded="false">${H[d.id].lb||'🏠 Airbnb'}</button>`:''}</div><div class="fl" hidden></div>`;
+  const body=p?`<p class="s">${esc(d.slogan)}</p>
+   <div class="when">📅 <b>${s.q}</b> · ${p.n}<span>${s.qs}</span></div>
+   <div class="pp">Por pessoa, grupo de 4</div>
+   <dl class="lines">
+    <div><dt>✈️ Passagem</dt><dd><b>${p.ps}</b><small>${esc(p.cia)}</small></dd></div>
+    <div><dt>🏠 Hospedagem</dt><dd><b>${p.h}</b><small>${esc(p.ht)}</small></dd></div>
+    ${p.t?`<div><dt>🚆 Transporte</dt><dd><b>${p.t}</b><small>${esc(p.tt)} · estimativa</small></dd></div>`:''}
+    <div><dt>🎟️ Passeios</dt><dd><b>${p.x}</b><small>${esc(p.xt)}</small></dd></div>
+   </dl>`
+  :`<p class="s">${esc(d.slogan)}</p>
+   <div class="price"><b>${R(c.min)}–${R(c.max).replace('R$','')}</b><small>por pessoa (estimativa)</small></div>
+   <div class="row"><div><small>Quando</small><b>${s.q}</b><small>${s.qs}</small></div><div><small>Duração</small><b>${s.d}</b></div></div>
+   <div class="voo">${s.v?`✈️ Voo ida e volta: <b>${s.v}</b> <span>${s.vs}</span> <em>(${s.vd})</em>`:'✈️ Voo: ainda sem tarifa para 2027'}</div>
+   <p class="wip">Preços reais em pesquisa.</p>`;
+  return `<article class="c rv" id="${esc(d.id)}">${top}<div class="bd">${body}${btns}<button class="vote" data-vote="${esc(d.id)}" aria-pressed="false" disabled>👍 Quero ir <small></small></button></div></article>`}).join('');
+ observe();
+}
+$('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(!b)return;
+ const card=b.closest('.c'),panel=card.querySelector('.fl'),open=b.getAttribute('aria-expanded')==='true';
+ card.querySelectorAll('button[data-src]').forEach(x=>x.setAttribute('aria-expanded','false'));
+ if(open){panel.hidden=true;return}
+ b.setAttribute('aria-expanded','true');const k=b.dataset.src;
+ if(k==='Airbnb'){const h=H[card.id];
+  panel.innerHTML=`<div class="hd">${esc(h.hd||'Airbnb pra 4 · valor por pessoa, estadia toda')}</div>`+h.L.map(f=>`<div class="f"><b>${esc(f.p)}</b><div>${esc(f.n)}</div><small>${esc(f.w)}</small>${f.d?`<small>${esc(f.d)}</small>`:''}${f.r?`<small>★ ${esc(f.r)}</small>`:''}${f.x?`<small>${esc(f.x)}</small>`:''}</div>`).join('')+(h.x?`<p class="nt">${esc(h.x)}</p>`:'')+(h.ht?`<p class="nt">Hotel com 2 quartos duplos sairia ${esc(h.ht)} por pessoa.</p>`:'');
+ }else{const L=(V[card.id]||{})[k]||[];
+  panel.innerHTML=`<div class="hd">${k==='Outras opções'?'Outras opções':'Achado no '+esc(k)} · ida e volta por pessoa</div>`+L.map(f=>`<div class="f"><b>${esc(f.p)}</b><div>${esc(f.c)}</div><small>${esc(f.e)}</small>${f.h?`<small>${esc(f.h)}</small>`:''}</div>`).join('');}
+ panel.hidden=false;
+});
+
+const MES=['','Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const ms=[...new Set(dest.map(d=>S[d.id].m))].sort((a,b)=>a-b);
+$('#cal').innerHTML=ms.map(m=>`<div class="mrow rv"><div class="m">${MES[m]}</div><div>${dest.filter(d=>S[d.id].m===m).sort((a,b)=>parseInt(S[a.id].q)-parseInt(S[b.id].q)).map(d=>`<a href="#${esc(d.id)}">${S[d.id].e} ${esc(d.nome)}<span>${S[d.id].q}</span></a>`).join('')}</div></div>`).join('');
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+function observe(){document.querySelectorAll('.rv:not(.in)').forEach(x=>io.observe(x))}
+renderList();
+
+/* votação: Supabase, sem login. Cada aparelho tem um id secreto e um voto (nome + até 3 destinos). */
+/* Supabase do projeto viagens-2027 (chave publishable: pode ficar pública) */
+const SB_URL='https://uyrwbtyknosskfxoiiuk.supabase.co',SB_KEY='sb_publishable_6_RFk2COGDNPKMC_1Dnnog_RWxbk8qT';
+const MAX=3,IDS=dest.map(d=>d.id),NM=Object.fromEntries(dest.map(d=>[d.id,d.nome]));
+let mine=[],votes=[],ready=false,saving=false,again=false;
+const nameIn=$('#vname'),vst=$('#vst');
+let me=null;try{me=localStorage.getItem('v27id');if(!me){me=crypto.randomUUID();localStorage.setItem('v27id',me)}}catch(e){me=crypto.randomUUID()}
+const clean=v=>({name:String(v&&v.name||'').slice(0,30).trim()||'Alguém',picks:(Array.isArray(v&&v.picks)?v.picks:[]).filter((p,i,a)=>IDS.includes(p)&&a.indexOf(p)===i).slice(0,MAX),mine:!!(v&&v.mine)});
+const rpc=(fn,body)=>fetch(`${SB_URL}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})}).then(r=>{if(!r.ok)throw new Error(r.status);return r.status===204?null:r.json()});
+function paint(){
+ const all=votes.filter(v=>!v.mine).concat(mine.length?[{name:nameIn.value.trim()||'Alguém',picks:mine}]:[]);
+ const cnt={};all.forEach(v=>v.picks.forEach(p=>cnt[p]=(cnt[p]||0)+1));
+ document.querySelectorAll('[data-vote]').forEach(b=>{const id=b.dataset.vote,on=mine.includes(id);
+  b.setAttribute('aria-pressed',on);b.disabled=!ready||(!on&&mine.length>=MAX);
+  b.firstChild.textContent=on?'✓ Você quer ir ':'👍 Quero ir ';b.querySelector('small').textContent=cnt[id]?`· ${cnt[id]} voto${cnt[id]>1?'s':''}`:''});
+ if(ready)vst.innerHTML=mine.length?`Seus votos: ${mine.length} de ${MAX} · <a href="#resultado">ver resultado</a>`:`Toque em “👍 Quero ir” nos destinos. <a href="#resultado">Ver resultado</a>`;
+ const n=all.length,top=Math.max(1,...Object.values(cnt));
+ if(ready)$('#rsub').textContent=n?`${n} ${n>1?'pessoas votaram':'pessoa votou'}. Atualiza sozinho.`:'Ninguém votou ainda. Seja o primeiro!';
+ const rank=IDS.filter(id=>cnt[id]).sort((a,b)=>cnt[b]-cnt[a]||IDS.indexOf(a)-IDS.indexOf(b));
+ $('#rlist').innerHTML=rank.map(id=>`<div class="rr"><div class="t">${S[id].e} ${esc(NM[id])}<span>${cnt[id]} voto${cnt[id]>1?'s':''}</span></div><div class="bar"><i style="width:${cnt[id]/top*100}%"></i></div><small>${all.filter(v=>v.picks.includes(id)).map(v=>esc(v.name)).join(', ')}</small></div>`).join('');
+}
+function save(){
+ if(saving){again=true;return}saving=true;
+ rpc('cast_vote',{p_voter:me,p_name:nameIn.value.trim().slice(0,30),p_picks:mine})
+  .then(()=>{saving=false;if(again){again=false;save()}})
+  .catch(()=>{saving=false;again=false;vst.textContent='Não deu pra salvar seu voto agora. Tente de novo.'});
+}
+function load(first){
+ return rpc('get_votes',{p_voter:me}).then(r=>{
+  votes=(Array.isArray(r)?r:[]).map(clean);
+  if(first){const m=votes.find(v=>v.mine);if(m){mine=m.picks;try{if(!nameIn.value&&m.name!=='Alguém')nameIn.value=m.name}catch(e){}}ready=true}
+  paint()});
+}
+$('#list').addEventListener('click',e=>{const b=e.target.closest('[data-vote]');if(!b||b.disabled)return;
+ if(!nameIn.value.trim()){nameIn.classList.remove('need');void nameIn.offsetWidth;nameIn.classList.add('need');nameIn.scrollIntoView({block:'center'});nameIn.focus({preventScroll:true});vst.textContent='Coloque seu nome primeiro 👆';return}
+ const id=b.dataset.vote;mine=mine.includes(id)?mine.filter(x=>x!==id):[...mine,id].slice(0,MAX);paint();save()});
+nameIn.addEventListener('change',()=>{if(mine.length){paint();save()}});
+if(!SB_URL.startsWith('https://')){vst.textContent='Votação em breve.';$('#rsub').textContent='A votação abre em breve.'}
+else{load(true).catch(()=>{vst.textContent='Não deu pra carregar a votação. Tente abrir de novo.';$('#rsub').textContent='Resultado indisponível agora.'});
+ setInterval(()=>{if(!document.hidden&&ready&&!saving)load(false).catch(()=>{})},8000)}
+}
+</script>
+</body>
+</html>
